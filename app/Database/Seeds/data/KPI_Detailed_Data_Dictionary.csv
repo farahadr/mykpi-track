@@ -1,0 +1,26 @@
+Column Name,Detailed Description
+lecturer_id,"A unique identifier assigned to each lecturer in the dataset (e.g., L001, L002). Used to distinguish individual records."
+track,"Promotion track selected by the lecturer, indicating their career emphasis. Options: Trek 1 (Umum/General), Trek 2 (Pengajaran/Teaching), Trek 3 (Penyelidikan/Research), Trek 4 (Kepimpinan/Leadership). Each track has its own KPI requirements."
+promotion_target,"The academic rank the lecturer is applying for promotion to. Options: DS54 (now known as DS14), or VK7 (Professor grade)."
+num_external_grants,Number of externally funded research grants (Geran Luar) obtained. External grants typically carry more weight for promotion.
+num_internal_grants,"Number of internally funded research grants (Geran Dalam) obtained, typically from university or faculty sources."
+total_grant_value,"Total monetary value (in RM) of all research grants obtained by the lecturer. Minimum thresholds vary by track and grade (e.g., RM150K for DS54 Trek 1)."
+num_scopus,Total number of journal articles indexed in Scopus or ISI databases. This is a core requirement for academic promotions.
+num_mycite,"Number of publications indexed in MyCite or ERA, which are additional but secondary to Scopus-indexed outputs."
+num_corresponding,Number of publications where the lecturer is listed as the corresponding author. Indicates leadership in the research.
+num_q1_q4,Number of journal articles published in Q1 to Q4 journals based on Journal Citation Reports (JCR) rankings.
+field_relevance_ratio,Percentage of publications aligned with the lecturer's declared academic field. Minimum is typically 60% (represented as 0.60) to show field specialization.
+scopus_citations,Total number of citations received by the lecturer?s publications in the Scopus database. Indicates research impact.
+scopus_h_index,The Scopus H-index reflects the lecturer's cumulative scholarly influence based on citation count and publication volume.
+self_cite_ratio,The percentage of self-citations in the total citation count. Must not exceed 40% to ensure genuine research impact.
+num_consultation,"Number of consultation, commercialization, or income-generating university services led by the lecturer."
+consultation_value,Total income generated from consultations or commercialized research (in RM). Often has a minimum value for each grade.
+supervision_points,"Weighted score from successful postgraduate student supervisions. PhD (Mod A/B/C) and Master?s (Mod A/B/C) carry different points. E.g., PhD Mod A = 10 pts. DS54 requires ò15 points, VK7 requires ò30?40 points."
+num_phd_graduated,"Number of PhD students who graduated under the lecturer?s main supervision. A minimum number is often required (e.g., ò1 for DS54, ò2 for VK7)."
+teaching_credits,"Total number of credit hours taught annually. Required load varies by track (e.g., ò18?24 credits/year for Trek 1 in DS54)."
+held_admin_role,"Whether the lecturer has served in an academic administrative position (e.g., Head of Dept, Deputy Dean). Required for all tracks."
+admin_term_count,"Number of completed terms in administrative roles. Usually, ò1 term is mandatory for promotion consideration."
+cpd_completion,Whether the lecturer has fulfilled the 100% CPD (Continuous Professional Development) requirement. Mandatory for all promotions.
+years_in_grade,Number of years served at the current academic level. A minimum of 5 years is typically required unless exceptional performance is demonstrated.
+special_criteria_count,"Number of special strategic or leadership achievements (e.g., program accreditation, MoU, student mobility). Especially relevant in Trek 4 or VK7 promotions where ò5 are required."
+eligible,"Binary label (1 = Eligible, 0 = Not Eligible) determined based on whether the lecturer meets all required KPIs for their chosen promotion track and target."

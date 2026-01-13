@@ -1,0 +1,26 @@
+Column Name,Description
+lecturer_id,Unique identifier for each lecturer
+track,"Promotion track (Trek 1: Umum, Trek 2: Pengajaran, Trek 3: Penyelidikan, Trek 4: Kepimpinan)"
+promotion_target,"Target promotion level (DS54, VK7)"
+num_external_grants,Number of external research grants
+num_internal_grants,Number of internal research grants
+total_grant_value,Total value of grants (RM)
+num_scopus,Number of ISI/Scopus-indexed publications
+num_mycite,Number of MyCite/ERA publications
+num_corresponding,Number of publications as corresponding author
+num_q1_q4,Number of Q1-Q4 (JCR) indexed publications
+field_relevance_ratio,Ratio of publications in relevant field (%)
+scopus_citations,Total Scopus citations
+scopus_h_index,Scopus H-index
+self_cite_ratio,Self-citation ratio (%)
+num_consultation,Number of consultations/commercial projects
+consultation_value,Total value of consultations (RM)
+supervision_points,Supervision points (based on graduated students)
+num_phd_graduated,Number of PhD students graduated as main supervisor
+teaching_credits,Teaching credits per year
+held_admin_role,Has held an admin role? (Yes/No)
+admin_term_count,Number of admin terms held
+cpd_completion,CPD completion (Yes/No)
+years_in_grade,Years in current academic rank
+special_criteria_count,No. of special criteria fulfilled (for Trek 4)
+eligible,"Label: Eligible for promotion? (1 = Yes, 0 = No)"
