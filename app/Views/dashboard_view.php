@@ -13,6 +13,11 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <style>
+        html {
+            font-size: 13px;
+            overflow-x: hidden;
+        }
+
         /* --- CSS Variables for Theming --- */
         :root {
             --theme-primary: #0d6efd;
@@ -26,8 +31,8 @@
             --sidebar-link-active-bg: #0d6efd;
             --sidebar-link-hover-bg: #2a3b5a;
             --sidebar-border: #3a4b6c;
-            --sidebar-width-open: 280px;
-            --sidebar-width-collapsed: 90px;
+            --sidebar-width-open: 230px;
+            --sidebar-width-collapsed: 72px;
             --text-color: #212529;
             --text-color-light: #6c757d;
             --border-color: #dee2e6;
@@ -81,6 +86,7 @@
             display: flex;
             min-height: 100vh;
             overflow-x: hidden;
+            line-height: 1.45;
         }
 
         /* --- Sidebar Layout --- */
@@ -119,14 +125,14 @@
             transition: all 0.3s ease;
         }
         .logo-img {
-            height: 135px; /* slightly larger sidebar logo */
+            height: 95px;
             width: auto;
             margin-bottom: 0;
             transition: all 0.3s ease;
             filter: brightness(1.1) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
         }
         .logo-wrapper span {
-            font-size: 1.35rem; /* slightly larger app name */
+            font-size: 1.15rem;
             font-weight: 600;
             transition: all 0.3s ease;
             white-space: nowrap;
@@ -177,7 +183,7 @@
             display: flex;
             align-items: center;
             justify-content: flex-start; /* align items left; arrow will use auto margin */
-            padding: 0.85rem 1.75rem;
+            padding: 0.65rem 1.2rem;
             color: var(--sidebar-link-text);
             text-decoration: none;
             font-weight: 500;
@@ -295,7 +301,7 @@
 
 
         .sidebar-footer {
-            padding: 1rem 1.75rem;
+            padding: 0.75rem 1.2rem;
             border-top: 1px solid var(--sidebar-border);
             display: flex;
             justify-content: flex-end;
@@ -335,12 +341,14 @@
             display: flex;
             flex-direction: column;
             min-height: 100vh;
+            max-width: 100vw;
+            overflow-x: hidden;
             transition: margin-left 0.3s ease;
         }
 
         .content-header {
             background: #d3d3d3;
-            padding: 1rem 2rem;
+            padding: 0.6rem 1rem;
             border-bottom: 1px solid #dee2e6;
             display: flex;
             justify-content: flex-end;
@@ -369,7 +377,9 @@
 
         .content-body {
             flex-grow: 1;
-            padding: 2rem;
+            padding: 1rem;
+            max-width: 100%;
+            overflow-x: hidden;
         }
         
         
@@ -380,14 +390,18 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 1rem;
-            margin-bottom: 2rem;
+            margin-bottom: 1.25rem;
         }
         .page-title {
-            font-size: 2rem;
+            font-size: 1.6rem;
             font-weight: 600;
             color: var(--text-color);
             margin: 0;
             line-height: 1.2;
+        }
+        .page-subtitle {
+            margin-bottom: 0;
+            font-size: 0.95rem;
         }
         .breadcrumbs-nav ol {
             margin: 0;
@@ -436,6 +450,31 @@
             font-weight: 600;
             background-color: #fff;
             border-bottom: 1px solid #dee2e6;
+            padding: 0.7rem 0.95rem;
+        }
+
+        .main-content .card {
+            border-radius: 0.5rem;
+        }
+        .main-content .card-body {
+            padding: 0.8rem;
+        }
+        .main-content .table > :not(caption) > * > * {
+            padding: 0.45rem 0.6rem;
+        }
+        .main-content .btn {
+            font-size: 0.88rem;
+            padding: 0.3rem 0.65rem;
+        }
+        .main-content .form-control,
+        .main-content .form-select,
+        .main-content .input-group-text {
+            font-size: 0.88rem;
+            padding-top: 0.35rem;
+            padding-bottom: 0.35rem;
+        }
+        .main-content canvas {
+            max-height: 200px;
         }
         
         /* --- Notification Panel Styles --- */
@@ -500,8 +539,8 @@
         }
         .sidebar-collapsed .sidebar-header {
             justify-content: center;
-            padding: 1.25rem 0.5rem;
-            height: 109px;
+            padding: 0.75rem 0.4rem;
+            height: 78px;
             align-items: center;
         }
         .sidebar-collapsed .logo-wrapper {
@@ -532,7 +571,7 @@
              margin: 0.25rem 0.5rem;
         }
         .sidebar-collapsed .sidebar-link-main i {
-            font-size: 1.3rem;
+            font-size: 1.15rem;
             gap: 0;
         }
         .sidebar-collapsed .sidebar-item.active > .sidebar-link:not(.has-arrow)::before {

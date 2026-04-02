@@ -100,14 +100,14 @@ $cat_consult_percent = $cat_consult_percent ?? 0;
     /* --- CARDS --- */
     .dashboard-card {
         background: #ffffff;
-        border-radius: 20px;
+        border-radius: 12px;
         border: none;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.04);
         transition: transform 0.3s ease;
     }
     .dashboard-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(0,0,0,0.07);
     }
 
     /* --- GRADIENTS --- */
@@ -119,7 +119,7 @@ $cat_consult_percent = $cat_consult_percent ?? 0;
     .legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 8px; }
     .progress-mini { height: 6px; background-color: #f0f2f5; border-radius: 10px; overflow: hidden; margin-top: 5px; }
     .hover-scale { transition: transform 0.3s ease, box-shadow 0.3s ease; }
-    .hover-scale:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important; cursor: pointer; }
+    .hover-scale:hover { transform: translateY(-2px); box-shadow: 0 10px 18px rgba(0,0,0,0.09) !important; cursor: pointer; }
 
     /* --- ACTIVITY & ANIMATION --- */
     .activity-item { position: relative; padding-left: 2rem; padding-top: 0.4rem; padding-bottom: 0.4rem; margin-bottom: 0.3rem; border-left: 2px solid #e5e7eb; }
@@ -134,9 +134,47 @@ $cat_consult_percent = $cat_consult_percent ?? 0;
     .bg-teal { background-color: #00bfae !important; }
     .bg-purple { background-color: #a259e6 !important; }
     .bg-orange { background-color: #ff9800 !important; }
+
+    .compact-dashboard .card-body.p-4 { padding: 1rem !important; }
+    .compact-dashboard .rounded-4 { border-radius: 0.75rem !important; }
+    .compact-dashboard .fs-4 { font-size: 1.1rem !important; }
+    .compact-dashboard h2 { font-size: 1.5rem; }
+    .compact-dashboard .display-5 { font-size: 2rem; }
+    .compact-dashboard h5 { font-size: 1.05rem; }
+    .compact-dashboard .small { font-size: 0.82rem !important; }
+    .compact-dashboard #overallGauge { max-height: 210px; }
+    .compact-dashboard .legend-dot { width: 8px; height: 8px; margin-right: 6px; }
+    .progress-breakdown-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem 0.9rem;
+    }
+    .progress-breakdown-grid .breakdown-item-wide {
+        grid-column: 1 / -1;
+    }
+    .progress-breakdown-grid .breakdown-item .fw-bold {
+        font-size: 1rem !important;
+        text-shadow: none !important;
+    }
+    .trend-header {
+        gap: 0.5rem;
+    }
+    .trend-legend {
+        flex-wrap: wrap;
+        row-gap: 0.25rem;
+    }
+
+    @media (max-width: 1200px) {
+        .progress-breakdown-grid {
+            grid-template-columns: 1fr;
+        }
+        .progress-breakdown-grid .breakdown-item-wide {
+            grid-column: auto;
+        }
+    }
 </style>
 
-<div class="fade-in-up">
+<div class="fade-in-up compact-dashboard">
     
     <div class="d-flex justify-content-end align-items-end mb-4">
         <div class="d-none d-md-block">
@@ -218,21 +256,45 @@ $cat_consult_percent = $cat_consult_percent ?? 0;
     </div>
 
     <div class="row g-4 mb-4">
-        
-        <div class="col-lg-4">
+
+        <div class="col-12">
+            <div class="card dashboard-card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 d-flex flex-column">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-2 trend-header">
+                            <div>
+                                <h6 class="fw-bold mb-0">Performance Trends</h6>
+                                <small class="text-muted">Comparison: <?= esc($history_prev_label) ?> vs <?= esc($history_current_label) ?></small>
+                            </div>
+                            <div class="d-flex gap-3 trend-legend">
+                                <div class="d-flex align-items-center small">
+                                    <span class="dot me-2" style="width:10px;height:10px;border-radius:50%;background:#004085"></span> <?= esc($history_current_label) ?>
+                                </div>
+                                <div class="d-flex align-items-center small">
+                                    <span class="dot me-2" style="width:10px;height:10px;border-radius:50%;background:#20c997"></span> <?= esc($history_prev_label) ?>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="historyChart" class="mt-2" style="height: 240px; width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
             <div class="card dashboard-card h-100">
                 <div class="card-body p-4">
-                    <h5 class="fw-bold mb-4">Overall Progress</h5>
+                    <h5 class="fw-bold mb-2">Overall Progress</h5>
                     
-                    <div class="position-relative text-center" style="min-height: 250px;">
+                    <div class="position-relative text-center" style="min-height: 190px;">
                         <div id="overallGauge"></div>
-                        <div class="position-absolute top-50 start-50 translate-middle mt-4">
+                        <div class="position-absolute top-50 start-50 translate-middle mt-2">
                             <h2 class="display-5 fw-bold mb-0 text-dark"><?= $overall_progress ?>%</h2>
                             <span class="text-muted small text-uppercase ls-1">Completed</span>
                         </div>
                     </div>
 
-                    <div class="mt-2 d-flex flex-column gap-4">
+                    <div class="mt-2 progress-breakdown-grid">
                         
                         <div class="breakdown-item">
                             <div class="d-flex justify-content-between align-items-center mb-1">
@@ -282,39 +344,15 @@ $cat_consult_percent = $cat_consult_percent ?? 0;
                             <div class="progress-mini"><div class="<?= $teaching_bar_color ?>" style="width: <?= $cat_teaching_percent ?>%; height: 100%;"></div></div>
                         </div>
 
-                        <div class="breakdown-item">
-                            <div class="d-flex align-items-center mb-1" style="flex-wrap:nowrap;">
+                        <div class="breakdown-item breakdown-item-wide">
+                            <div class="d-flex align-items-center mb-1" style="flex-wrap:wrap; gap:0.25rem 0.5rem;">
                                 <span class="fw-semibold text-muted"><span class="legend-dot bg-dark"></span>Consultation/Commercialization/Income Generation</span>
-                                <span class="fw-bold text-dark ms-2" style="white-space: nowrap; font-size: 1.15em; text-shadow: 0 1px 2px rgba(0,0,0,0.08);"><?= $cat_consult_actual ?> / <?= $cat_consult_target ?></span>
+                                <span class="fw-bold text-dark ms-2" style="font-size: 1.15em; text-shadow: 0 1px 2px rgba(0,0,0,0.08);"><?= $cat_consult_actual ?> / <?= $cat_consult_target ?></span>
                             </div>
                             <div class="progress-mini"><div class="<?= $consult_bar_color ?>" style="width: <?= $cat_consult_percent ?>%; height: 100%;"></div></div>
                         </div>
 
                     </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-lg-8">
-            <div class="card dashboard-card h-100 border-0 shadow-sm rounded-4">
-                <div class="card-body p-4 d-flex flex-column justify-content-between">
-                    <div>
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <div>
-                                <h6 class="fw-bold mb-0">Performance Trends</h6>
-                                <small class="text-muted">Comparison: <?= esc($history_prev_label) ?> vs <?= esc($history_current_label) ?></small>
-                            </div>
-                            <div class="d-flex gap-3">
-                                <div class="d-flex align-items-center small">
-                                    <span class="dot me-2" style="width:10px;height:10px;border-radius:50%;background:#004085"></span> <?= esc($history_current_label) ?>
-                                </div>
-                                <div class="d-flex align-items-center small">
-                                    <span class="dot me-2" style="width:10px;height:10px;border-radius:50%;background:#20c997"></span> <?= esc($history_prev_label) ?>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="historyChart" class="mt-4" style="height: 420px; width: 100%;"></div>
                 </div>
             </div>
         </div>
@@ -591,7 +629,7 @@ document.addEventListener("DOMContentLoaded", function() {
     // 1. GAUGE CHART
     var gaugeOptions = {
         series: [<?= $overall_progress ?>],
-        chart: { height: 300, type: 'radialBar', offsetY: -20 },
+        chart: { height: 220, type: 'radialBar', offsetY: -16 },
         plotOptions: {
             radialBar: {
                 startAngle: -135, endAngle: 135,
@@ -639,7 +677,7 @@ document.addEventListener("DOMContentLoaded", function() {
             data: <?= json_encode($history_prev_year) ?>
         }],
         chart: {
-            height: 420,
+            height: 240,
             type: 'area',
             toolbar: { show: false },
             fontFamily: 'inherit'

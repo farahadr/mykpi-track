@@ -1,16 +1,16 @@
 <style>
     .stat-card {
-        border-radius: 1rem;
-        min-height: 100px;
+        border-radius: 0.7rem;
+        min-height: 84px;
         display: flex;
         align-items: center;
-        padding: 1.6rem 1.6rem;
+        padding: 1rem 1rem;
         color: #222;
-        box-shadow: 0 6px 18px rgba(13,110,253,0.06);
+        box-shadow: 0 4px 12px rgba(13,110,253,0.06);
     }
-    .stat-card .icon { font-size: 3.6rem; opacity: 0.98; }
-    .stat-card .count { font-size: 3.8rem; font-weight: 900; margin: 0; letter-spacing: -0.02em; text-shadow: 0 2px 6px rgba(0,0,0,0.04); }
-    .stat-card .label { font-size: 1.05rem; color: rgba(0,0,0,0.55); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; }
+    .stat-card .icon { font-size: 2.1rem; opacity: 0.98; }
+    .stat-card .count { font-size: 2.6rem; font-weight: 800; margin: 0; letter-spacing: -0.01em; text-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .stat-card .label { font-size: 0.86rem; color: rgba(0,0,0,0.55); font-weight:700; text-transform:uppercase; letter-spacing:0.04em; }
     .stat-card.lecturers { background: linear-gradient(135deg,#e8f0ff,#d7e7ff); color: #0d6efd; }
     .stat-card.deans { background: linear-gradient(135deg,#eafdf0,#dff9e3); color: #198754; }
     .stat-card.hr { background: linear-gradient(135deg,#fff7ea,#fff0d6); color: #fd7e14; }
@@ -22,9 +22,9 @@
     .stat-card.hr .count, .stat-card.hr .icon { color: #fd7e14; }
     .stat-card.admin .count, .stat-card.admin .icon { color: #0dcaf0; }
     .clickable-card { transition: transform .18s ease, box-shadow .18s ease; }
-    .clickable-card:hover { transform: translateY(-8px); box-shadow: 0 10px 30px rgba(0,0,0,0.12); }
-    @media (max-width: 992px) { .stat-card { min-height: 160px; padding: 1rem 1rem; } .stat-card .count { font-size: 2.4rem; } }
-    @media (max-width: 576px) { .stat-card { min-height: 120px; padding: .75rem; } .stat-card .count { font-size: 1.8rem; } }
+    .clickable-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+    @media (max-width: 992px) { .stat-card { min-height: 78px; padding: .8rem .85rem; } .stat-card .count { font-size: 2rem; } }
+    @media (max-width: 576px) { .stat-card { min-height: 70px; padding: .7rem; } .stat-card .count { font-size: 1.55rem; } }
 </style>
 
 <div class="row mb-4">
@@ -98,7 +98,7 @@
                 <?php else: ?>
                     <div class="row">
                         <div class="col-12 mb-3">
-                            <canvas id="applicationsStatusChart" style="max-height:220px;"></canvas>
+                            <canvas id="applicationsStatusChart" style="max-height:180px;"></canvas>
                         </div>
                         <div class="col-12">
                             <div class="table-responsive">

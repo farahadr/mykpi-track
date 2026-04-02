@@ -11,6 +11,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <style>
+        html {
+            font-size: 13px;
+        }
+
         /* Use a modern font like the "vibe" image */
         body {
             font-family: 'Poppins', sans-serif;
@@ -46,10 +50,10 @@
         .left-section-content {
             position: relative;
             z-index: 1;
-            padding: 40px;
+            padding: 28px;
         }
         .left-section .logo img {
-            max-width: 200px;
+            max-width: 170px;
             height: auto;
             filter: brightness(1.5);
         }
@@ -70,7 +74,7 @@
             border-color: #6CA1A8;
             color: #fff;
             font-weight: 500;
-            padding: 10px 30px; /* Slightly more padding for a softer look */
+            padding: 7px 20px;
             border-radius: 25px; /* More rounded corners */
         }
         .btn-primary-teal:hover {
@@ -83,7 +87,7 @@
             border: 1px solid #6CA1A8; /* Teal border */
             color: #6CA1A8; /* Teal text */
             font-weight: 500;
-            padding: 10px 30px; /* Matching padding */
+            padding: 7px 20px;
             border-radius: 25px; /* More rounded corners */
         }
         .btn-outline-teal:hover {
@@ -109,6 +113,36 @@
             height: 100%;
         }
 
+        .auth-card {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+        .auth-card .card-body {
+            padding: 1.25rem 1.5rem !important;
+        }
+        .auth-card h2 {
+            font-size: 1.5rem;
+        }
+        .auth-card .form-label {
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+        .auth-card .form-control,
+        .auth-card .form-select {
+            font-size: 0.9rem;
+            padding: 0.4rem 0.6rem;
+        }
+        .auth-card .alert {
+            padding: 0.6rem 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 991.98px) {
+            .auth-card .card-body {
+                padding: 1rem !important;
+            }
+        }
+
     </style>
 </head>
 <body class="bg-light d-flex align-items-center justify-content-center min-vh-100">
@@ -116,7 +150,7 @@
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-10">
-                <div class="card shadow-lg border-0 rounded-3 overflow-hidden">
+                <div class="card shadow-lg border-0 rounded-3 overflow-hidden auth-card">
                     <div class="row g-0">
                         
                         <div class="col-lg-5 d-none d-lg-flex left-section">
@@ -133,7 +167,7 @@
 
                         <div class="col-lg-7 d-flex align-items-center">
                             <div class="card-body p-4 p-sm-5">
-                                <h2 class="h3 fw-light mb-4">Create Your Account</h2>
+                                <h2 class="h3 fw-light mb-3">Create Your Account</h2>
 
                                 <?php if (session()->getFlashdata('errors')): ?>
                                     <div class="alert alert-danger">
@@ -182,7 +216,7 @@
                                         </select>
                                     </div>
                                     
-                                    <div class="d-flex justify-content-end gap-3 mt-4">
+                                    <div class="d-flex justify-content-end gap-2 mt-3">
                                         <button type="submit" class="btn btn-primary-teal">Sign Up</button> 
                                         <button type="button" class="btn btn-outline-teal" onclick="window.location.href='/login'">Sign In</button> 
                                     </div>
